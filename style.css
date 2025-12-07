@@ -1,0 +1,101 @@
+/* Загальний стиль сайту для всіх сторінок */
+:root{
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --accent: #007bff;
+  --text: #111827;
+  --muted: #6b7280;
+  --shadow: 0 6px 18px rgba(18, 24, 40, 0.06);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html,body{ height:100%; margin:0; padding:0; font-family: Inter, Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); }
+
+/* Header / nav */
+.site-header{
+  max-width:1100px;
+  margin:24px auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:16px 20px;
+}
+.site-header h1{ margin:0; font-size:20px; letter-spacing:0.2px; }
+.nav{ display:flex; gap:12px; align-items:center; }
+.nav a{
+  text-decoration:none;
+  color:var(--muted);
+  padding:8px 12px;
+  border-radius:8px;
+  transition: all .15s ease;
+  font-weight:600;
+}
+.nav a:hover{ background: rgba(0,0,0,0.04); color:var(--accent); transform:translateY(-1px); }
+
+/* Container */
+.container{ max-width:1100px; margin: 0 auto 80px; padding: 0 18px; }
+
+/* Card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+
+/* Sections and lists */
+h2{ margin: 8px 0 12px; font-size:18px; }
+h3{ margin:6px 0 10px; font-size:16px; }
+p{ color:var(--text); line-height:1.45; margin:8px 0; }
+ul{ margin:8px 0 12px 20px; color:var(--text); }
+
+/* Two-column layout for resume */
+.row{
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+  margin-top:14px;
+}
+.col{ flex:1; min-width:0; }
+.col.side{ flex:0 0 300px; max-width:300px; }
+
+/* Contact box */
+.contact{
+  background:linear-gradient(180deg, rgba(0,123,255,0.06), rgba(0,123,255,0.02));
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:12px;
+}
+.contact p{ margin:6px 0; font-weight:600; color:var(--text); }
+
+/* Projects / badges */
+.badge{ display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(0,123,255,0.12); color:var(--accent); font-weight:700; margin-right:8px; margin-bottom:8px; }
+
+/* Table for skills or simple lists */
+.simple-table{ width:100%; border-collapse:collapse; margin-top:10px; }
+.simple-table td{ padding:8px 6px; border-bottom:1px solid #eef2f7; }
+
+/* Footer */
+.site-footer{ max-width:1100px; margin:30px auto; text-align:center; color:var(--muted); font-size:13px; padding:12px 18px; }
+
+/* Chart blocks reuse */
+.chart-block{
+  background:var(--card);
+  padding:18px;
+  margin-top:18px;
+  border-radius:10px;
+  box-shadow:var(--shadow);
+}
+
+/* Dark theme support */
+body.dark{
+  --bg: #0b1020;
+  --card:#0f1724;
+  --accent:#90caf9;
+  --text:#e6eef8;
+  --muted:#9aa6bf;
+  --shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+body.dark .nav a{ color:var(--muted); }

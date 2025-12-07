@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Економічна безпека України</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Додаткові стилі тільки для графіків */
+    .chart-box {
+      padding: 18px;
+      background: var(--card);
+      border-radius: var(--radius);
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chart-box h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .chart-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .chart-box th, .chart-box td {
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    .chart-box th {
+      background: #e9ecef;
+      font-weight: bold;
+    }
+
+    .save-btn {
+      display: block;
+      margin: 10px auto 0 auto;
+      padding: 8px 14px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .save-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div>
+    <h1>Економічна безпека України</h1>
+    <div style="font-size:13px;color:var(--muted)">Аналітика показників 2014–2023</div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">Резюме</a>
+    <a href="security.html">Економічна безпека країни</a>
+    <a href="threats.html">Загрози та протидія</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- Блок з графіками -->
+  <section class="chart-box">
+    <h2>% користувачів Інтернету</h2>
+    <canvas id="internetChart"></canvas>
+    <button class="save-btn" onclick="saveChart('internetChart')">Зберегти графік</button>
+    <table>
+      <tr><th>Рік</th><th>% користувачів Інтернету</th></tr>
+    </table>
+  </section>
+
+  <section class="chart-box">
+    <h2>Зерно на особу (т)</h2>
+    <canvas id="grainChart"></canvas>
+    <button class="save-btn" onclick="saveChart('grainChart')">Зберегти графік</button>
+    <table>
+      <tr><th>Рік</th><th>Зерно на особу (т)</th></tr>
+    </table>
+  </section>
+
+  <section class="chart-box">
+    <h2>% виробництва м’яса</h2>
+    <canvas id="meatChart"></canvas>
+    <button class="save-btn" onclick="saveChart('meatChart')">Зберегти графік</button>
+    <table>
+      <tr><th>Рік</th><th>% виробництва м’яса</th></tr>
+    </table>
+  </section>
+
+  <section class="chart-box">
+    <h2>% виробництва молока</h2>
+    <canvas id="milkChart"></canvas>
+    <button class="save-btn" onclick="saveChart('milkChart')">Зберегти графік</button>
+    <table>
+      <tr><th>Рік</th><th>% виробництва молока</th></tr>
+    </table>
+  </section>
+
+  <section class="chart-box">
+    <h2>Децильний коефіцієнт</h2>
+    <canvas id="incomeChart"></canvas>
+    <button class="save-btn" onclick="saveChart('incomeChart')">Зберегти графік</button>
+    <table>
+      <tr><th>Рік</th><th>Децильний коефіцієнт</th></tr>
+    </table>
+  </section>
+
+  <section class="chart-box">
+    <h2>Медицина (% ВВП)</h2>
+    <canvas id="healthChart"></canvas>
+    <button class="save-btn" onclick="saveChart('healthChart')">Зберегти графік</button>
+    <table>
+      <tr><th>Рік</th><th>Медицина (% ВВП)</th></tr>
+    </table>
+  </section>
+
+  <section class="chart-box">
+    <h2>Освіта (% ВВП)</h2>
+    <canvas id="educationChart"></canvas>
+    <button class="save-btn" onclick="saveChart('educationChart')">Зберегти графік</button>
+    <table>
+      <tr><th>Рік</th><th>Освіта (% ВВП)</th></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  © Аналітичні дані — навчальний проєкт
+</footer>
+
+<script>
+const years = [2014,2015,2016,2017,2018,2019,2020,2021,2022,2023];
+const colors = {
+  blue: 'rgba(0,123,255,1)',
+  green: 'rgba(0,200,120,1)',
+  orange: 'rgba(255,140,0,1)',
+  violet: 'rgba(140,0,255,1)',
+  red: 'rgba(255,70,70,1)',
+  yellow: 'rgba(255,200,0,1)'
+};
+
+const dataSets = {
+  internet: [73,74.5,85.5,87.2,88.4,89.4,90.3,91.2,92.2,93.1],
+  grain: [0.001,0.001,0.002,0.001,0.001,0.001,0.001,0.001,0.001,0.001],
+  meat: [119.5,118.0,118.9,120.1,121.3,123.1,127.7,100,121,124.4],
+  milk: [72,70,68,65,63,60,58,57,55,56],
+  income: [6.5,6.3,6.0,5.7,5.4,5.3,5.1,4.9,4.5,4.1],
+  health: [6.1,6.3,6.5,6.8,7.0,7.2,7.4,7.1,6.8,6.5],
+  education: [6.5,6.2,6.0,5.9,5.7,5.5,5.3,5.2,5.1,5.4]
+};
+
+function gradient(ctx, color) {
+  const grad = ctx.createLinearGradient(0, 0, 0, 300);
+  grad.addColorStop(0, color.replace("1)", "0.35)"));
+  grad.addColorStop(1, color.replace("1)", "0)"));
+  return grad;
+}
+
+function makeChart(id, label, data, color){
+  const ctx = document.getElementById(id).getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [{
+        label: label,
+        data: data,
+        borderColor: color,
+        backgroundColor: gradient(ctx, color),
+        borderWidth: 3,
+        tension: 0.35,
+        fill: true
+      }]
+    },
+    options: { responsive: true }
+  });
+
+  const table = document.querySelector(`#${id}`).nextElementSibling.nextElementSibling;
+  data.forEach((val, i) => {
+    const row = table.insertRow();
+    row.insertCell(0).innerText = years[i];
+    row.insertCell(1).innerText = val;
+  });
+}
+
+function saveChart(id){
+  const canvas = document.getElementById(id);
+  const link = document.createElement("a");
+  link.download = id + ".png";
+  link.href = canvas.toDataURL();
+  link.click();
+}
+
+makeChart("internetChart", "% користувачів Інтернету", dataSets.internet, colors.blue);
+makeChart("grainChart", "Зерно на особу (т)", dataSets.grain, colors.green);
+makeChart("meatChart", "% виробництва м’яса", dataSets.meat, colors.orange);
+makeChart("milkChart", "% виробництва молока", dataSets.milk, colors.violet);
+makeChart("incomeChart", "Децильний коефіцієнт", dataSets.income, colors.red);
+makeChart("healthChart", "Медицина (% ВВП)", dataSets.health, colors.yellow);
+makeChart("educationChart", "Освіта (% ВВП)", dataSets.education, colors.blue);
+</script>
+
+</body>
+</html>
